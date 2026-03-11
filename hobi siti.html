@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>My Hobbies</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#fff6f9,#ffeaf1);
+color:#444;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:40px;
+padding:20px;
+background:#ffc8da;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+font-size:18px;
+}
+
+.container{
+width:85%;
+margin:auto;
+padding:40px;
+}
+
+h1{
+text-align:center;
+font-family:'Playfair Display',serif;
+color:#ff6fa5;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+margin-top:25px;
+box-shadow:0 10px 25px rgba(255,182,193,0.3);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+}
+
+.button{
+display:inline-block;
+margin-top:30px;
+padding:12px 25px;
+background:#ff9bb3;
+color:white;
+border-radius:20px;
+text-decoration:none;
+}
+
+.center{
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="biodata.html">Biodata</a>
+<a href="hobi siti.html">Hobi</a>
+</nav>
+
+<div class="container">
+
+<h1>My Hobbies</h1>
+
+<div class="card">
+<h2>🎧 Mendengarkan Musik</h2>
+<p>
+Saya mulai menyukai musik sejak kecil.
+Musik membuat saya merasa lebih tenang
+dan membantu meningkatkan mood saya.
+Saya sering mendengarkan musik saat belajar,
+bersantai, atau ketika ingin menenangkan diri.
+</p>
+</div>
+
+<div class="card">
+<h2>📚 Membaca Novel</h2>
+<p>
+Selain musik, saya juga memiliki hobi membaca novel.
+Novel membuat saya bisa membayangkan berbagai cerita
+menarik dan seolah-olah masuk ke dalam dunia cerita tersebut.
+</p>
+</div>
+
+
+<div class="center">
+<a class="button" href="biodata.html">🎀 Kembali</a>
+</div>
+
+</div>
+<script>
+
+/* cursor love trail */
+document.addEventListener("mousemove",(e)=>{
+
+let love=document.createElement("div")
+love.innerHTML="❤️"
+love.style.position="fixed"
+love.style.left=e.clientX-8+"px"  // center
+love.style.top=e.clientY-8+"px"
+love.style.fontSize="14px"
+love.style.pointerEvents="none"
+love.style.opacity="0.8"
+love.style.transform="scale(0.8)"
+love.style.transition="transform 0.2s, opacity 0.5s"
+
+document.body.appendChild(love)
+
+// animate love (scale up then fade)
+setTimeout(()=>{
+love.style.transform="scale(1.2)"
+love.style.opacity="0"
+},50)
+
+setTimeout(()=>love.remove(),500)
+
+})
+
+</script>
+</body>
+</html>

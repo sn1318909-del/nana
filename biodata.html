@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>My Aesthetic Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffeaf2,#fff7fa);
+overflow-x:hidden;
+color:#444;
+}
+
+/* LOADING SCREEN */
+
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#fff0f6;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+color:#ff6fa5;
+z-index:9999;
+}
+
+/* GLITTER BACKGROUND */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:radial-gradient(circle,rgba(255,255,255,0.7) 2px,transparent 2px);
+background-size:60px 60px;
+animation:glitter 18s linear infinite;
+z-index:-1;
+}
+
+@keyframes glitter{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:center;
+gap:40px;
+padding:18px;
+background:rgba(255,200,218,0.8);
+backdrop-filter:blur(10px);
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+font-size:18px;
+position:relative;
+}
+
+nav a::after{
+content:"🎀";
+position:absolute;
+top:-10px;
+right:-18px;
+animation:ribbon 2s infinite;
+}
+
+@keyframes ribbon{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+}
+
+/* PROFILE CARD */
+
+.container{
+display:flex;
+justify-content:center;
+padding:30px 20px;
+}
+
+.card{
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(20px);
+padding:45px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 20px 40px rgba(255,182,193,0.4);
+transition:0.4s;
+max-width:420px;
+}
+
+.card:hover{
+transform:rotateY(6deg) scale(1.03);
+}
+
+.card img{
+width:170px;
+height:170px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid #ffd6e7;
+box-shadow:0 0 30px #ffc8da;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+color:#ff6fa5;
+}
+
+/* BUTTON */
+
+.button{
+display:inline-block;
+margin-top:15px;
+padding:12px 25px;
+background:#ff9bb3;
+color:white;
+border-radius:25px;
+text-decoration:none;
+}
+
+.button:hover{
+background:#ff6fa5;
+}
+
+/* PINTEREST GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:10px;
+width:70%;
+margin:30px auto;
+}
+
+.grid div{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(255,182,193,0.3);
+transition:0.3s;
+}
+
+.grid div:hover{
+transform:translateY(-10px) scale(1.05);
+}
+
+/* MUSIC PLAYER */
+
+.music{
+position:fixed;
+bottom:20px;
+right:20px;
+background:white;
+padding:12px 18px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+cursor:pointer;
+}
+
+/* SAKURA */
+
+.sakura{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">🎀 Loading...</div>
+
+<nav>
+<a href="biodata.html">Biodata</a>
+<a href="hobi siti.html">Hobi</a>
+</nav>
+
+<div class="container">
+
+<div class="card">
+
+<img src="foto.jpg">
+
+<h1>My Profile</h1>
+
+<p><b>Nama:</b> Siti Nur Hasanah</p>
+<p><b>TTL:</b> Banyuwangi, 10.10.2004</p>
+<p><b>Prodi:</b> Promosi Kesehatan</p>
+<p><b>Nim:</b>G43252156</p>
+
+<p>
+"🌷 Coquette vibes on 💕
+Soft pink lover 💖, buku 📚 addict, musik 🎶 enthusiast,
+meninggalkan jejak manis ❤️✨ di setiap cerita hidup".
+</p>
+
+<a class="button" href="hobi siti.html">💗 Lihat Hobi</a>
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<div>🎧 Musik adalah teman terbaik.</div>
+<div>📚 Saya suka membaca novel.</div>
+<div>🌸 Saya suka desain aesthetic.</div>
+<div>✨ Pink adalah warna favorit saya.</div>
+
+</div>
+
+<div class="music" onclick="toggleMusic()">🎧 Music</div>
+
+<audio id="bgmusic" loop>
+<source src="musik.mp3">
+</audio>
+
+<script>
+
+/* LOADING */
+
+window.onload=function(){
+document.getElementById("loader").style.display="none";
+}
+
+/* MUSIC PLAYER */
+
+let music=document.getElementById("bgmusic")
+
+function toggleMusic(){
+if(music.paused){
+music.play()
+}else{
+music.pause()
+}
+}
+
+/* SAKURA */
+
+setInterval(()=>{
+let s=document.createElement("div")
+s.className="sakura"
+s.innerHTML="🌸"
+s.style.left=Math.random()*100+"vw"
+s.style.animationDuration=(Math.random()*3+4)+"s"
+
+document.body.appendChild(s)
+
+setTimeout(()=>s.remove(),7000)
+
+},350)
+
+/* cursor love trail */
+document.addEventListener("mousemove",(e)=>{
+
+let love=document.createElement("div")
+love.innerHTML="❤️"
+love.style.position="fixed"
+love.style.left=e.clientX-8+"px"  // center
+love.style.top=e.clientY-8+"px"
+love.style.fontSize="14px"
+love.style.pointerEvents="none"
+love.style.opacity="0.8"
+love.style.transform="scale(0.8)"
+love.style.transition="transform 0.2s, opacity 0.5s"
+
+document.body.appendChild(love)
+
+// animate love (scale up then fade)
+setTimeout(()=>{
+love.style.transform="scale(1.2)"
+love.style.opacity="0"
+},50)
+
+setTimeout(()=>love.remove(),500)
+
+})
+
+</script>
+
+</body>
+</html>
